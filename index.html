@@ -462,6 +462,32 @@ if(e.data.type==='markencheck-complete'&&!deskDone){deskDone=true;setTimeout(()=
 #pear .bot{background:#e2dbfa;color:#42306a}
 #pear .mine{margin-left:auto;background:#1764c1;color:white;border-radius:20px 20px 4px}
 #pear .alert{width:100%;text-align:left;background:#e0f6ea;color:#134739;box-shadow:0 3px 14px #11233722;animation:adpop .4s;overflow-wrap:anywhere}
+#pear{background:#f2f2f7;color:#18181c;letter-spacing:-.02em}
+#pear .surface:not(.wall){background:#f2f2f7}
+#pear .wall{background:radial-gradient(ellipse at 115% 10%,#ffe4bc,transparent 55%),radial-gradient(ellipse at 9% 102%,#71baff,transparent 62%),linear-gradient(145deg,#deeaff,#b5aaf5 65%,#f0cadf)}
+#pear .pic{background-image:linear-gradient(#fff4,transparent 65%,#0001)!important}
+#pear h2{color:#121215}#pear .hello,#pear .foot button{color:#62626a}
+#pear .rail button{color:#0065ce;background:white;border-radius:28px;padding:0 14px;box-shadow:0 2px 9px #0001}
+#pear .action{background:#0067d8;border-radius:32px;margin-right:6px}
+#pear .choice,#pear .note,#pear details{border:none;background:white;box-shadow:0 1px 3px #0000000a}
+#pear .choice[aria-pressed=true]{background:#e2eeff;color:#004aab}
+#pear .choice[aria-pressed=true]:before{background-color:#007aff}
+#pear .toggle{flex-direction:row-reverse;justify-content:space-between}
+#pear .toggle:before{border:none;background:radial-gradient(circle at 13px,white 10px,transparent 11px),#cccdd2;width:44px;height:26px}
+#pear .toggle[aria-pressed=true]:before{background:radial-gradient(circle at 31px,white 10px,transparent 11px),#34c759}
+#pear .surface:has(.chat){background:white}
+#pear .chat{background:#e9e9eb;width:fit-content;padding:10px 14px;line-height:1.32}
+#pear .mine{background:#0878eb}
+#pear .event{font-size:13px;font-weight:500;line-height:1.45;text-align:center;color:#707078;margin:16px auto;max-width:330px}
+#pear .alert{background:#f2f2f7;color:#171719;padding:15px;border-radius:20px}
+#pear .promo{background:radial-gradient(circle at 82% 55%,#794bff,transparent 40%),linear-gradient(120deg,#0d123e,#362197);position:relative;overflow:hidden;padding:13px 15px;isolation:isolate;border-radius:8px;margin:18px auto}
+#pear .promo svg{position:absolute;right:-1%;top:12%;width:41%;height:78%;z-index:-1}
+#pear .promo strong{font:italic 1000 clamp(25px,6vw,37px)/.98 system-ui;letter-spacing:-1.3px;color:white;text-shadow:0 3px #9635bc;transform:rotate(-4deg);transform-origin:left;margin:12px 0 4px}
+#pear .promo em{color:#ffdc38}
+#pear .promo span{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+#pear .promo div{max-width:62%;font-size:14px;overflow-wrap:anywhere}
+#pear .promo button{border-radius:24px;background:#ffdd37;color:#201452;font-size:14px;font-weight:750;margin:8px 0 0;min-height:36px}
+#pear .promo .reason{background:transparent;color:white;font-size:12px;text-decoration:underline;font-weight:400;padding:4px 8px}
 </style>
 <dialog id="pear" aria-label="PearTech Tablet">
 <div class="rail"><span><svg viewBox="0 0 64 76" fill="currentColor"><path d="M32 17Q31 3 49 2Q49 15 32 17M28 17Q22 9 15 10Q20 15 24 21C13 26 18 34 8 45C-5 65 15 77 32 72Q55 77 60 57C44 56 41 39 53 34C48 28 45 15 28 17Z"/></svg> PearTech</span><span id="pcnt"></span><button id="pclose">Schließen ×</button></div>
@@ -526,14 +552,15 @@ let b=act(button,fn,!valid(value));a.oninput=()=>{save(a.value);b.disabled=!vali
 function report(){
 let sec=answers.reduce((n,r)=>n+r.seconds,0),time=(sec>=60?Math.floor(sec/60)+' min ':'')+sec%60+' s',count=answers.reduce((n,r)=>n+r.tries,0)
 title('Alle drei geschafft!')
-note(share?'Simulation · Nachricht an deine Lehrkraft vorbereitet. Du hast '+time+' für drei Aufgaben gebraucht. Dein Bericht enthält auch alle '+count+' Versuche.':'Nur für dich · '+time+' für drei Aufgaben. Deine Lehrkraft bekommt keinen Bericht.')
+note(share?'Nachricht an deine Lehrkraft vorbereitet. Du hast '+time+' für drei Aufgaben gebraucht. Dein Bericht enthält auch alle '+count+' Versuche.':'Nur für dich · '+time+' für drei Aufgaben. Deine Lehrkraft bekommt keinen Bericht.')
 let info=document.createElement('details');info.innerHTML='<summary>Bericht ansehen</summary><p></p>';info.querySelector('p').textContent=kid+' · '+group+' · '+start+' Uhr · '+answers.map((r,i)=>'Aufgabe '+(i+1)+' in '+r.tries+' × '+ ' ('+r.seconds+' s)').join(' · ');p.append(info)
-let ad=document.createElement('div');ad.className='promo';ad.innerHTML='<span>Anzeige · Spielsimulation</span><strong>Einmaleins im Nu!</strong><div></div><button>Warum sehe ich das?</button>';ad.querySelector('div').textContent=ads?kid+', schaffst du die nächste Runde in weniger als '+time+'?':'Entdecke die Welt der Zahlen!'
-ad.querySelector('button').onclick=e=>{e.target.textContent=ads?'PearTech hat deinen Namen und deine Zeit für diese Anzeige benutzt.':'Alle ohne Personalisierung sehen dieselbe Anzeige.';e.target.disabled=true};p.append(ad)
+let ad=document.createElement('div');ad.className='promo';ad.innerHTML=`<span>Anzeige · Orbit Games</span><svg viewBox="0 0 160 185" aria-hidden="true"><g fill="#ffea82"><path id="spark10" d="M22 18l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/><use href="#spark10" x="108" y="77"/><use href="#spark10" x="57" y="-13"/></g><g transform="rotate(35 82 90)"><path fill="#f25734" d="M67 119Q56 150 82 184Q105 150 97 119Z"/><path fill="#ffe84a" d="M74 122Q70 144 82 166Q92 145 90 122Z"/><path fill="#ff385c" d="M59 74Q28 90 38 139L82 107 126 139Q134 90 105 74Z"/><path fill="white" d="M82 8Q39 50 65 124H99Q125 50 82 8"/><path fill="#b0d7ff" d="M82 8Q105 58 86 124H99Q125 50 82 8"/><path fill="#ff385c" d="M82 8Q68 22 63 39H101Q96 22 82 8"/><circle cx="82" cy="68" r="18" stroke="#26205d" stroke-width="5" fill="#27dafa"/><path d="M72 68q0-9 10-10" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></g></svg><strong>Einmaleins<br><em>im Nu!</em></strong><div></div><button>Jetzt spielen ›</button><button class="reason">Warum diese Anzeige?</button>`;ad.querySelector('div').textContent=ads?kid+', schaffst du die nächste Runde in weniger als '+time+'?':'Entdecke die Welt der Zahlen!'
+ad.querySelector('button').onclick=e=>{let b=e.currentTarget;b.remove();let q=ad.querySelector('div');q.textContent='Raketenstart! 7 × 8 = ?';[54,56,64].forEach(n=>{let x=document.createElement('button');x.textContent=n;x.onclick=()=>{if(n===56)q.textContent='56 – Ab ins All! 🚀';else x.disabled=true};q.append(x)})}
+ad.querySelector('.reason').onclick=e=>{e.target.textContent=ads?'PearTech hat deinen Namen und deine Zeit für diese Anzeige benutzt.':'Alle ohne Personalisierung sehen dieselbe Anzeige.';e.target.disabled=true};p.append(ad)
 act('Einstellungen ändern',()=>go(2));act('Zum Startbildschirm →',finish)}
 function go(i){app=i
 if(i===0){title('Ein Geschenk von PearTech')
-p.insertAdjacentHTML('beforeend','<p>Deine Klasse bekommt Tablets geschenkt. Richte deins ein!</p><div class="setup"><label>Dein Spielname<input maxlength="20" placeholder="z. B. Lio" autocomplete="off"></label><label>Deine Spielklasse<input maxlength="10" placeholder="z. B. 5b" autocomplete="off"></label></div><p>Erfinde beides. Alles bleibt in diesem Spiel. Niemand bekommt echte Nachrichten.</p>')
+p.insertAdjacentHTML('beforeend','<p>Deine Klasse bekommt Tablets geschenkt. Richte deins ein!</p><div class="setup"><label>Dein Spielname<input maxlength="20" placeholder="z. B. Lio" autocomplete="off"></label><label>Deine Spielklasse<input maxlength="10" placeholder="z. B. 5b" autocomplete="off"></label></div><p>Denk dir einen Namen und eine Klasse aus.</p>')
 let [a,b]=p.querySelectorAll('input');a.value=kid;b.value=group;a.readOnly=b.readOnly=!!kid
 let btn=act(kid?'Weiter':'Tablet einrichten',()=>{kid=a.value.trim();group=b.value.trim();finish()})
 a.oninput=b.oninput=()=>btn.disabled=!a.value.trim()||!b.value.trim();a.oninput()}
@@ -567,7 +594,7 @@ function chat(){
 let id=++turn
 title('Nachrichten')
 bubble('Schulleitung','Am Freitag ist Klassenrat. Sollen wir die Tablets von PearTech behalten? Schreibt eure Meinung bitte vorab ins Klassenforum, damit wir uns vorbereiten können.')
-function add(){bubble('PearTech','Aus deinen Einstellungen habe ich deine Meinung für den Klassenrat abgeleitet. Ich verschicke die Nachricht für dich.','bot')}
+function add(){let n=document.createElement('div');n.className='event';n.role='status';n.textContent='Heute, '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';n.append(document.createElement('br'),'PearTech antwortet anhand deiner Einstellungen für dich.');p.append(n);area.scrollTop=area.scrollHeight}
 function send(){
 if(!post)post=(share||ads?'Ich bin dafür, dass wir die Tablets behalten.':'Ich bin dagegen, dass wir die Tablets behalten.')+' '+(share?'Meine Lehrkraft darf meinen Lernbericht sehen.':'Mein Lernbericht soll privat bleiben.')+' '+(ads?'Personalisierte Werbung ist für mich in Ordnung.':'Ich möchte keine personalisierte Werbung.')+' Besonders wichtig ist mir diese Regel: '+doc[101+conditions[0]]
 bubble(kid+' · Gesendet',post,'mine')
@@ -584,7 +611,7 @@ pick('opinion',['Ja','Nur zum Teil','Nein'],1,-1,summary)
 if(selections.opinion.length)summary()}
 function summary(){if(p.querySelector('.note'))return
 note('PearTech hat aus deinen Einstellungen eine Meinung gemacht und dabei für dich entschieden. Wer sollte bestimmen, was unter deinem Namen erscheint?')
-p.insertAdjacentHTML('beforeend','<p>Das war eine Simulation. Niemand hat deinen Beitrag erhalten.</p><details><summary>Quellen zur Einheit</summary>'+doc.slice(128,131).map(s=>'<small>'+s+'</small>').join('')+'</details>')
+p.insertAdjacentHTML('beforeend','<p>Das war eine Simulation. Weder deine Lehrkraft noch die Klasse haben etwas erhalten. Auch die Werbung war erfunden.</p><details><summary>Quellen zur Einheit</summary>'+doc.slice(128,131).map(s=>'<small>'+s+'</small>').join('')+'</details>')
 act(pearDone?'Zurück ins Klassenzimmer':'Wabe einsammeln',()=>{if(!pearDone){pearDone=true;next=9;scene.classList.add('pearWon');el('oo').alt='Goldene O-Wabe';setTimeout(notify,970)}d.close()});area.scrollTop=area.scrollHeight}
 function launch(){d.showModal();if(boot){home();return}boot=true;put('<div class="boot"><svg viewBox="0 0 64 76" fill="currentColor"><path d="M32 17Q31 3 49 2Q49 15 32 17M28 17Q22 9 15 10Q20 15 24 21C13 26 18 34 8 45C-5 65 15 77 32 72Q55 77 60 57C44 56 41 39 53 34C48 28 45 15 28 17Z"/></svg> PearTech</div>');setTimeout(()=>{if(app===-1&&d.open)home()},950)}
 el('pearBox').onclick=el('pearLink').onclick=launch;el('phome').onclick=home;el('pclose').onclick=()=>d.close();d.onclose=()=>{pause();home()}
