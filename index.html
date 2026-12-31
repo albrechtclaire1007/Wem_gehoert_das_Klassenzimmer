@@ -405,14 +405,14 @@ addEventListener('message',e=>{if(e.source!==deskFrame.contentWindow||!['desk-cl
 deskFrame.inert=true;deskFrame.contentWindow.postMessage(false,'*');deskFrame.className='flat';layDesk();deskTarget.focus({preventScroll:true});
 if(e.data.type==='markencheck-complete'&&!deskDone){deskDone=true;setTimeout(()=>{scene.classList.add('school');$('yy').alt='Goldene Y-Wabe';setTimeout(notify,950)},650)}})
 </script><style>
-#pearBox{position:absolute;left:88.1%;width:5.1%;bottom:48.6%;background:none;padding:0;line-height:0;filter:drop-shadow(2px 3px 2px #4e291e70);transition:.25s}
+#pearBox{position:absolute;left:14.8%;width:5.1%;bottom:48.6%;background:none;padding:0;line-height:0;filter:drop-shadow(2px 3px 2px #4e291e70);transition:.25s}
 #pearBox:hover{transform:translateY(-5%) scale(1.09)}#pearBox svg{width:100%}
 #screen #oo{clip-path:polygon(31% 83.7%,40.5% 67.35%,59.5% 67.35%,69% 83.7%,59.5% 100%,40.5% 100%);opacity:0;transform-origin:50% 84%;z-index:3}.pearWon #oo{animation:win .9s both}
 #phone #pearLink{grid-column:1/-1;background:#22675f}body.open #phone{display:none!important}
 #pear{width:min(880px,97vw);height:min(704px,96dvh);max-height:96dvh;border:clamp(7px,1vw,14px) solid #1c232d;border-radius:32px;background:#d9efe8;color:#142f3a;box-shadow:0 0 0 2px #8f9da8,0 30px 70px #11233775;overflow:hidden;font:16px/1.42 system-ui;text-align:left}
 #pear[open]{display:flex;flex-direction:column;animation:unpack .45s both}
 #pear::backdrop{background:#121c2c88;backdrop-filter:blur(8px)}
-@keyframes unpack{from{transform:translate(30vw,0) scale(.12) rotate(6deg);opacity:.2}}
+@keyframes unpack{from{transform:translate(-30vw,0) scale(.12) rotate(6deg);opacity:.2}}
 #pear button{font:inherit;color:inherit;min-height:40px;padding:8px 13px;border:0;border-radius:13px;background:#ffffffad;cursor:pointer}
 #pear button:disabled{opacity:.55;cursor:default}
 #pear button:enabled:hover{box-shadow:inset 0 0 0 2px #22675f}
